@@ -279,12 +279,6 @@ footer {
 
         <p>You'll fit right in.</p>
 
-        <img
-            class="lab-image"
-            id="lab-image"
-            alt="Inside the Gremlin Labs workshop"
-            hidden>
-
         <h2>Welcome to Gremlin Labs.</h2>
 
         <p><em>Curiosity is not a malfunction.</em></p>
@@ -365,15 +359,6 @@ document.getElementById("big-red-button")
 
         document.getElementById("entrance").hidden = true;
         document.getElementById("welcome").hidden = false;
-
-        const image = document.getElementById("lab-image");
-
-        image.onload = function () {
-            image.hidden = false;
-        };
-
-        image.src = "assets/gremlin-labs.png";
-
         document.getElementById("welcome-title").focus();
 
     }, { once: true });
