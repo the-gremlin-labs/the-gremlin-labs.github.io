@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gremlin Labs - Independent experimental research, electronic archaeology and reverse engineering.">
+<meta name="theme-color" content="#101416">
+
+<title>Gremlin Labs</title>
+
+<style>
+:root {
+    --background: #101416;
+    --panel: #191f21;
+    --green: #b4fa45;
+    --text: #eee8dc;
+    --muted: #a2aaa5;
+    --border: #343b38;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 32px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    color: var(--green);
+    font-family: monospace;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 20px 15px;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.entrance {
+    text-align: center;
+    padding: 65px 0;
+}
+
+.entrance h1 {
+    font-size: clamp(24px, 5vw, 42px);
+    letter-spacing: 2px;
+}
+
+.warning-subtitle {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* THE BUTTON */
+
+.button-housing {
+    display: inline-flex;
+    padding: 22px;
+    margin: 32px 0;
+    border: 8px solid #454945;
+    border-radius: 15px;
+    background: repeating-linear-gradient(
+        45deg,
+        #d6ad38 0 20px,
+        #242725 20px 40px
+    );
+    box-shadow: 0 15px 35px #0008;
+}
+
+.red-button {
+    width: clamp(150px, 45vw, 210px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 9px solid #242424;
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ff7565,
+        #d72219 48%,
+        #790b08 100%
+    );
+    box-shadow:
+        0 10px 0 #650b08,
+        0 16px 20px #0009,
+        inset 0 3px 6px #ffffff55;
+    cursor: pointer;
+    transition: transform 0.12s;
+}
+
+.red-button:hover {
+    filter: brightness(1.12);
+}
+
+.red-button:active {
+    transform: translateY(8px);
+}
+
+.red-button:focus-visible {
+    outline: 4px solid white;
+    outline-offset: 6px;
+}
+
+.status {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 13px;
+}
+
+/* WELCOME TO THE LAB */
+
+.welcome {
+    text-align: center;
+    padding: 35px 0;
+}
+
+.welcome h1 {
+    color: var(--green);
+    font-size: clamp(30px, 5vw, 46px);
+}
+
+.lab-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin: 30px auto;
+}
+
+/* RESEARCH SECTIONS */
+
+.sections {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin: 40px 0;
+}
+
+.section-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.section-card h2 {
+    color: var(--green);
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.section-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about {
+    padding: 40px 10px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .red-button {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p class="brand">GREMLIN LABS</p>
+    <p class="subtitle">
+        Independent Experimental Research
+    </p>
+</header>
+
+<nav aria-label="Main navigation">
+    <a href="#research">Research</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#lab-notes">Lab Notes</a>
+    <a href="#evil-cards">Evil Cards</a>
+    <a href="#about">About</a>
+    <a href="https://github.com/the-gremlin-labs">
+        GitHub
+    </a>
+</nav>
+
+<main>
+
+    <section class="entrance" id="entrance">
+        <h1>DON'T PUSH THE BUTTON.</h1>
+
+        <p class="warning-subtitle">
+            ...unless you want to find out.
+        </p>
+
+        <div class="button-housing">
+            <button
+                class="red-button"
+                id="big-red-button"
+                type="button"
+                aria-label="Push the red button"
+                aria-controls="welcome">
+            </button>
+        </div>
+
+        <p class="status">
+            Awaiting questionable decisions...
+        </p>
+    </section>
+
+    <section class="welcome" id="welcome" hidden>
+        <h1 id="welcome-title" tabindex="-1">
+            Oh. You pressed it.
+        </h1>
+
+        <p>You'll fit right in.</p>
+
+        <img
+            class="lab-image"
+            id="lab-image"
+            alt="Inside the Gremlin Labs workshop"
+            hidden>
+
+        <h2>Welcome to Gremlin Labs.</h2>
+
+        <p><em>Curiosity is not a malfunction.</em></p>
+    </section>
+
+    <div class="sections">
+
+        <section class="section-card" id="research">
+            <h2>Research</h2>
+            <p>Understanding the undocumented.</p>
+            <p>Electronic archaeology, hardware,
+            firmware and reverse engineering.</p>
+        </section>
+
+        <section class="section-card" id="experiments">
+            <h2>Experiments</h2>
+            <p>Questionable ideas. Measurable results.</p>
+        </section>
+
+        <section class="section-card" id="lab-notes">
+            <h2>Lab Notes</h2>
+            <p>Discoveries, observations and things
+            that probably deserve further investigation.</p>
+        </section>
+
+        <section class="section-card" id="evil-cards">
+            <h2>Evil Cards</h2>
+            <p>Failed experiments and lessons learned.</p>
+            <p>Failure is data.</p>
+        </section>
+
+        <section class="section-card">
+            <h2>I'll Fix It Later</h2>
+            <p>Unfinished business, surplus hardware
+            and future questionable decisions.</p>
+        </section>
+
+        <section class="section-card">
+            <h2>Source Code</h2>
+            <p>Tools, scripts and research repositories.</p>
+            <a href="https://github.com/the-gremlin-labs">
+                Explore on GitHub
+            </a>
+        </section>
+
+    </div>
+
+    <section class="about" id="about">
+        <h2>About Gremlin Labs</h2>
+
+        <p>Independent experimental research.</p>
+
+        <p>
+            Obsolete does not mean useless.<br>
+            Undocumented does not mean unknowable.<br>
+            Curiosity is not a malfunction.
+        </p>
+
+        <p>
+            <strong>Explore. Understand. Repurpose. Document.</strong>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>
+        We take our research seriously.<br>
+        We don't take ourselves too seriously.
+    </p>
+
+    <p>Gremlin Labs &mdash; Est. 2026</p>
+</footer>
+
+<script>
+document.getElementById("big-red-button")
+    .addEventListener("click", function () {
+
+        document.getElementById("entrance").hidden = true;
+        document.getElementById("welcome").hidden = false;
+
+        const image = document.getElementById("lab-image");
+
+        image.onload = function () {
+            image.hidden = false;
+        };
+
+        image.src = "assets/gremlin-labs.png";
+
+        document.getElementById("welcome-title").focus();
+
+    }, { once: true });
+</script>
+
+</body>
+</html>
